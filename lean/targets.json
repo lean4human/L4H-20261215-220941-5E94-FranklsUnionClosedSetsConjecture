@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-220941-5E94-FranklsUnionClosedSetsConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "92288ee281f21d5cb381179c5b5eb3ddbf71570d9e29f4daab6a89bfb6cc8e17",
+      "source": {
+        "revision": "ebf89c655155eb77d71f9f601d8cf67862bbdb01",
+        "path": "README.md",
+        "sha256": "480f7fd51622747f8919a36525123444c278339ceee6ad567b6fd3e989e50a34",
+        "authors": [
+          "Péter Frankl"
+        ],
+        "locator": "J.-C. Renaud, October 1991, §1, printed p. 276, Conjecture 1A and its definition. For Frankl’s attribution, see Henning Bruhn and Oliver Schaudt, arXiv:1309.3297v2, §1, pp. 1–2. For the formulation allowing the empty set as a member, see Simone Costa and Ankan Sadhu, arXiv:2610.02295v1, §1, first paragraph.",
+        "prior_credit": "Péter Frankl is the customary proposer. Bruhn and Schaudt report his formulation in late 1979 and leave historical priority unresolved. Renaud records the conjecture in print in October 1991. Gilmer (2022), Yu (2023), and Costa and Sadhu (2026 preprint) give frequency lower bounds. The general half-frequency conjecture is recorded as open by Nived J M (10 November 2026)."
+      },
+      "reading": {
+        "en": {
+          "statement": "Must some element $x\\in\\bigcup\\mathcal F$ belong to at least half the members of $\\mathcal F$, as expressed by the following inequality?\n\n$$2\\bigl|\\{A\\in\\mathcal F \\mid x\\in A\\}\\bigr|\\ge |\\mathcal F|$$",
+          "title": "Frankl’s union-closed sets conjecture",
+          "value": "The conjecture asks whether closure under unions forces a single element to occur in at least half the members of every finite nontrivial family. Formalizing it at unrestricted finite sizes makes a proof or a counterexample to the same statement checkable."
+        },
+        "zh": {
+          "statement": "是否总存在一个元素 $x\\in\\bigcup\\mathcal F$，属于 $\\mathcal F$ 中至少一半的成员，即满足下式？\n\n$$2\\bigl|\\{A\\in\\mathcal F \\mid x\\in A\\}\\bigr|\\ge |\\mathcal F|$$",
+          "title": "Frankl 并封闭集族猜想",
+          "value": "这个猜想追问并封闭性是否迫使任意非平凡有限集族有一个出现频率至少为一半的元素。将任意有限规模纳入同一个命题，可以用同一目标检验证明或反例。"
+        }
+      }
+    }
+  }
 }
