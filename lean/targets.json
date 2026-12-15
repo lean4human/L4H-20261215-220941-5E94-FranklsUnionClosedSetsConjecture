@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "92288ee281f21d5cb381179c5b5eb3ddbf71570d9e29f4daab6a89bfb6cc8e17",
-      "source": {
-        "revision": "473c8a73adc17bbf508345354415e14202cdafee",
-        "path": "README.md",
-        "sha256": "5327d017dad0d7807d4808727e4f51fe2fb636999c32c8f79a68e15c3ac8cdae",
-        "authors": [
-          "Péter Frankl"
-        ],
-        "locator": "J.-C. Renaud, October 1991, §1, printed p. 276, Conjecture 1A and its definition. For Frankl’s attribution, see Henning Bruhn and Oliver Schaudt, arXiv:1309.3297v2, §1, pp. 1–2. For the formulation allowing the empty set as a member, see Simone Costa and Ankan Sadhu, arXiv:2610.02295v1, §1, first paragraph.",
-        "prior_credit": "Péter Frankl is the customary proposer. Bruhn and Schaudt report his formulation in late 1979 and leave historical priority unresolved. Renaud records the conjecture in print in October 1991. Gilmer (2022), Yu (2023), and Costa and Sadhu (2026 preprint) give frequency lower bounds. The general half-frequency conjecture is recorded as open by Nived J M (10 November 2026)."
-      },
       "reading": {
         "en": {
           "statement": "Must some element $x\\in\\bigcup\\mathcal F$ belong to at least half the members of $\\mathcal F$, as expressed by the following inequality?\n\n$$2\\bigl|\\{A\\in\\mathcal F \\mid x\\in A\\}\\bigr|\\ge |\\mathcal F|$$",
@@ -35,7 +23,43 @@
           "title": "Frankl 并封闭集族猜想",
           "value": "这个猜想追问并封闭性是否迫使任意非平凡有限集族有一个出现频率至少为一半的元素。将任意有限规模纳入同一个命题，可以用同一目标检验证明或反例。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The empty family and the family consisting only of the empty set both fail the nonempty-member premise, as do all families over Fin 0. The family consisting of the empty set and a singleton satisfies the hypotheses and attains the exact half threshold. Odd family sizes round up and even family sizes permit equality.",
+        "correspondence": {
+          "conclusion": "For each admissible family a witness x must satisfy m ≤ 2c, where m is its family size and c counts the members containing x. Since m ≥ 1, c ≥ 1 and the witness occurs in the total union. The same inequality says c ≥ ⌈m/2⌉.",
+          "correspondence": "A bijection from the finite total union to Fin n preserves membership, unions, distinctness, cardinalities, and the witness count. The modern statement implies 1A by restriction. For the other implication, take two disjoint labelled copies of a family containing the empty set and use the unions of independently chosen members from each copy, omitting the single empty union. This keeps the half-frequency threshold after projecting a witness back to the original family.",
+          "definitions": "The nested Finset represents a finite family of distinct finite subsets of Fin n. The union of all member-sets is the mathematical ground set for the manuscript witness. The frequency count is the cardinality of the filtered family of sets containing the element.",
+          "hypotheses": "An existential condition requires some member with an element, so the family and its total union are nonempty. The second implication requires closure under the union of every pair of members. A family may include the empty set.",
+          "reviewer": "site-review-G1fDcnc7QCeL56XNROyoxdYQWUmCHHhDS2LWdKMXk7w",
+          "scope": "The quantifiers cover all finite sizes and admissible families. A proof would settle the full conjecture, and a disproof would exhibit an admissible family in which every element falls below half. The cited general frequency lower bounds address smaller thresholds. Renaud's distinct Conjecture 1B belongs to §2 and is discussed to distinguish the fixed-family thresholds.",
+          "source_statement": "Renaud (1991), §1, printed p. 276, Conjecture 1A, requires an element in at least ⌈m/2⌉ sets of a nonempty finite union-closed collection of distinct nonempty finite sets. Here m denotes the family size, called n in the article. Bruhn–Schaudt, arXiv:1309.3297v2, §1, presents the usual half-frequency question and its attribution to Frankl."
+        },
+        "dependencies": "The target imports Mathlib and expresses the question using naturals, Fin, Finset membership, Nonempty, union, filter, cardinality and natural-number order. The semantic correspondence uses finite bijections, disjoint tagged copies and integer arithmetic. The cited frequency theorems serve as research context.",
+        "domains": "The arbitrary natural number n denotes the size of an ambient ground set, while F.card is the number of members. Every finite family of finite sets fits this representation by relabelling its finite total union. If a chosen ambient set includes unused elements, their frequency is zero.",
+        "evidence": {
+          "audit_sha256": "ba6eed432bc7788cda060a6fd5742c3a027bbadc5bdddd069fc5d294a411c51f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5fb456f16bb5b547cd0c2fe4a7f7f243182b16039a7bb71bfa9fb4844e1bb95c"
+        },
+        "nonvacuity": "Over Fin 1 the families consisting of the sole singleton, and of that singleton together with the empty set, both satisfy the hypotheses. The latter has one occurrence out of two. In general a witness must have positive frequency because the denominator counts at least one member.",
+        "preparer": "site-publication-473c8a73adc17bbf508345354415e14202cdafee",
+        "reviewer": "site-review-G1fDcnc7QCeL56XNROyoxdYQWUmCHHhDS2LWdKMXk7w",
+        "source_sha256": "5327d017dad0d7807d4808727e4f51fe2fb636999c32c8f79a68e15c3ac8cdae",
+        "target_digest": "92288ee281f21d5cb381179c5b5eb3ddbf71570d9e29f4daab6a89bfb6cc8e17"
+      },
+      "source": {
+        "authors": [
+          "Péter Frankl"
+        ],
+        "locator": "J.-C. Renaud, October 1991, §1, printed p. 276, Conjecture 1A and its definition. For Frankl’s attribution, see Henning Bruhn and Oliver Schaudt, arXiv:1309.3297v2, §1, pp. 1–2. For the formulation allowing the empty set as a member, see Simone Costa and Ankan Sadhu, arXiv:2610.02295v1, §1, first paragraph.",
+        "path": "README.md",
+        "prior_credit": "Péter Frankl is the customary proposer. Bruhn and Schaudt report his formulation in late 1979 and leave historical priority unresolved. Renaud records the conjecture in print in October 1991. Gilmer (2022), Yu (2023), and Costa and Sadhu (2026 preprint) give frequency lower bounds. The general half-frequency conjecture is recorded as open by Nived J M (10 November 2026).",
+        "revision": "473c8a73adc17bbf508345354415e14202cdafee",
+        "sha256": "5327d017dad0d7807d4808727e4f51fe2fb636999c32c8f79a68e15c3ac8cdae"
+      },
+      "state": "ready",
+      "target_digest": "92288ee281f21d5cb381179c5b5eb3ddbf71570d9e29f4daab6a89bfb6cc8e17"
     }
   }
 }

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "With n = 0 the only possible member is empty, so the next premise rules out every such family. For arbitrary positive n, unused ambient elements contribute zero to all counts.",
+      "clause": "finite-family",
+      "conclusion": "Pushing the family through a bijection on its total union preserves all occurrence counts, so any witness or failure of the half bound transfers across the relabelling.",
+      "definitions": "Fin n has n elements. The inner Finset stores a finite member set, and the outer Finset stores those member sets without multiplicity.",
+      "dependencies": "An injective relabelling preserves the distinctness of members and commutes with binary unions, which ensures that the outer Finset represents the original admissible family faithfully.",
+      "hypotheses": "Both layers of finiteness are needed for this representation because the union of finitely many finite member sets is finite and can be bijectively labelled.",
+      "nonvacuity": "For n = 1 the family whose only member is the singleton is admissible, and the unique ground element occurs in every member.",
+      "quantifiers": "The outer universal binders range over every natural n and every finite family F of subsets of Fin n, so an upper bound on n or on F.card would change the proposition.",
+      "scope_and_credit": "Renaud's p. 276 definition requires a finite collection of distinct finite sets, and his Conjecture 1A imposes no upper bound on the family size. The modern statement retains these finite domains.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty family fails because it has no member. The family containing only the empty set fails because its only member contains no element.",
+      "clause": "nonempty-member",
+      "conclusion": "This premise gives F.card ≥ 1, so F.card ≤ 2c gives c ≥ 1. Thus a ground element satisfying the numerical conclusion genuinely belongs to the union.",
+      "definitions": "A.Nonempty asserts that some element belongs to A. Existence of such an A in F is equivalent to nonemptiness of the union of all the members.",
+      "dependencies": "Membership of A in F connects the element guaranteed by A.Nonempty to the total union. Pairwise closure alone cannot guarantee any element, since the empty family is pairwise closed vacuously.",
+      "hypotheses": "A nonempty total union is required for a witness in that union. Requiring only F to be nonempty would admit the family whose sole member is empty.",
+      "nonvacuity": "The two-member family containing the empty set and a singleton passes the premise and binary union closure, and its unique element attains half.",
+      "quantifiers": "For each already chosen F it suffices to find one A in F with an element. The existential premise allows other members to be empty.",
+      "scope_and_credit": "Costa–Sadhu v1 §1 explicitly requires a nonempty member. Renaud's p. 276 definition implies that boundary because the collection is nonempty and all its members are nonempty.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A ∪ A equals A, and a union with the empty set equals the other member. This premise does not require the empty union to be in F.",
+      "clause": "union-closure",
+      "conclusion": "The Lean conclusion applies after closure is established. For instance the three singleton sets on a three-element ground set fail the closure premise and each element occurs in only one third of their members.",
+      "definitions": "The inner Finset union contains exactly the elements in A or B. The final membership assertion places this resulting set in the same outer Finset F.",
+      "dependencies": "Closure under any union of a nonempty finite list follows by iterating the displayed binary operation. That induction uses an initial member and imposes no empty-union condition.",
+      "hypotheses": "Closure applies to pairs of members of F only. The implication conditions the frequency assertion on this closure, as in the manuscript.",
+      "nonvacuity": "The family with members {a}, {b} and {a,b} satisfies the pair test, including the pair of incomparable singletons whose union is the third member.",
+      "quantifiers": "For every ordered pair A,B of members, including A = B, the consequent A ∪ B ∈ F is required before the witness obligation applies.",
+      "scope_and_credit": "The union condition matches Renaud's phrase closed under union and the explicit pairwise definition in Bruhn–Schaudt §1. Both concern arbitrary pairs of member sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For F = {∅,{a},{a,b}}, b occurs in one of the three sets. Deleting the empty set would make b a half-frequency witness in the resulting family although it fails the original bound.",
+      "clause": "empty-member-allowed",
+      "conclusion": "An empty member counts toward F.card and contributes zero to every filtered count. The product construction documented in the completeness argument preserves the original denominator criterion.",
+      "definitions": "The empty set is the inner Finset with zero elements. When present as a member, its multiplicity is one because the outer type is also Finset.",
+      "dependencies": "The reduction from 1A uses coordinatewise unions in two disjoint labelled copies. The empty union is the unique removed member, and removing it preserves closure under unions of the remaining nonempty members.",
+      "hypotheses": "Adding the empty set to an already admissible family preserves binary union closure because a union with it yields the other member, and the nonempty member remains present.",
+      "nonvacuity": "For F = {∅,{a}}, the empty member is included in the denominator, and the one occurrence of a satisfies the original threshold with equality.",
+      "quantifiers": "The universal quantifier over F ranges over families with and without the empty inner Finset. The existential premise only tests for the presence of some nonempty member.",
+      "scope_and_credit": "The modern allowance is explicit in Costa–Sadhu §1, which even uses the family containing the empty set and a singleton. Renaud §2 p. 277 discusses the empty-set convention and 1B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 2 and F consisting solely of the singleton {0}, the unused element 1 has count zero while the family has size one, so 1 fails.",
+      "clause": "element-in-union",
+      "conclusion": "A Lean witness therefore belongs to the total union as required by the manuscript, and every witness from that union is an eligible element of the ambient ground set.",
+      "definitions": "An element belongs to the total union exactly when it belongs to at least one member of F, equivalently when the family filtered for x has positive cardinality.",
+      "dependencies": "The filter predicate is the same membership relation used to define the total union. The positive-count implication follows from the cardinality of the filtered Finset and the displayed inequality.",
+      "hypotheses": "The nonempty-member premise gives F.card ≥ 1. Applied to the witness inequality, positivity of F.card rules out any ambient element with a zero filtered count.",
+      "nonvacuity": "In that same family the element 0 has count one and satisfies the inequality. In the two-member family with the empty set it still works, with equality.",
+      "quantifiers": "The existential x follows both premises and may depend on the chosen F. A single x must meet the entire count test for that family.",
+      "scope_and_credit": "Renaud 1A asks for an element belonging to the requisite number of sets. Bruhn–Schaudt §2 writes the witness as an element of the universe of member sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A count of one meets the bound for a two-member family, while size three requires count at least two. Equality is achieved in the family with one singleton and the empty set.",
+      "clause": "half-frequency",
+      "conclusion": "If m = 2k then the test is c ≥ k. If m = 2k+1 it is c ≥ k+1, since c is an integer. These two cases reproduce the original ceiling definition.",
+      "definitions": "Writing m = F.card and c = (F.filter (fun A => x ∈ A)).card makes the Lean test m ≤ 2c, the manuscript's 2c ≥ m with sides reversed.",
+      "dependencies": "Finset.filter retains precisely the members that satisfy the membership predicate. Natural-number multiplication and order express the threshold without rounding or division in the target.",
+      "hypotheses": "An admissible F has m ≥ 1, making c/m a well-defined occurrence fraction and allowing the doubled inequality to express the half threshold.",
+      "nonvacuity": "A full power set on a nonempty ground set is admissible. Pairing each subset that lacks x with the subset obtained by adding x gives exactly half the members containing x.",
+      "quantifiers": "For each admissible family there must be a single x for which the computed count satisfies the inequality, so a counterexample has every x strictly below the threshold.",
+      "scope_and_credit": "The parity cases agree with Renaud 1A on p. 276. The thresholds from Gilmer, Yu and Costa–Sadhu are all below one half, so their bound statements leave the half threshold unresolved.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5fb456f16bb5b547cd0c2fe4a7f7f243182b16039a7bb71bfa9fb4844e1bb95c",
+  "repository": "lean4human/L4H-20261215-220941-5E94-FranklsUnionClosedSetsConjecture",
+  "reviewer_operation": "site-review-G1fDcnc7QCeL56XNROyoxdYQWUmCHHhDS2LWdKMXk7w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Renaud's Conjecture 1A on printed p. 276 has an unrestricted finite family size and a ceiling-half conclusion. Let U be the union of a modern admissible family F. Finiteness of both layers makes U finite. Relabel U by Fin n via a bijection. This preserves membership, pairwise union, distinctness, nonemptiness and the filtered frequency count. Conversely a Lean family gives a modern family, and m = F.card ≥ 1 forces every witness of m ≤ 2c to occur in the union, since otherwise c = 0. The integer inequality is exactly c ≥ ⌈m/2⌉. The modern statement implies 1A on families all of whose members are nonempty. Assume 1A and consider F with an empty member and at least one nonempty member, so m ≥ 2. With disjoint tagged copies A⁰ and B¹, form G of all A⁰ ∪ B¹ with A,B in F except the empty union. Distinct ordered pairs give distinct unions by restriction to each copy. Thus G has m²−1 distinct nonempty finite sets and is union-closed, since pairwise unions in G act coordinatewise and stay nonempty. An element from either copy with original count c belongs to exactly mc members of G, since the other coordinate is unrestricted and the removed empty union never contained it. By 1A some c satisfies 2mc ≥ m²−1, or m(m−2c) ≤ 1. If 2c < m, the integer m−2c is at least one, making the product at least m ≥ 2. Hence 2c ≥ m. This also transfers a modern counterexample to a counterexample to 1A. Deleting the empty set once would change the denominator and need not preserve the threshold. Renaud's remark on p. 277 refers to 1B: adding an empty member to a nonempty-member collection of size m changes the required threshold to ⌈(m+1)/2⌉ = ⌊m/2⌋+1, which explains 1B's fixed-family formulation. The frozen target covers the full open question through the equivalence with 1A.",
+  "source_digest": "5327d017dad0d7807d4808727e4f51fe2fb636999c32c8f79a68e15c3ac8cdae",
+  "target_id": "proposition"
+}
