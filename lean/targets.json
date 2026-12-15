@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "92288ee281f21d5cb381179c5b5eb3ddbf71570d9e29f4daab6a89bfb6cc8e17",
       "source": {
-        "revision": "ebf89c655155eb77d71f9f601d8cf67862bbdb01",
+        "revision": "473c8a73adc17bbf508345354415e14202cdafee",
         "path": "README.md",
-        "sha256": "480f7fd51622747f8919a36525123444c278339ceee6ad567b6fd3e989e50a34",
+        "sha256": "5327d017dad0d7807d4808727e4f51fe2fb636999c32c8f79a68e15c3ac8cdae",
         "authors": [
           "Péter Frankl"
         ],
